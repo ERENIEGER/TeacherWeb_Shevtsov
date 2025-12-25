@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Контакты — Шевцова И.А.</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      // ЗАМЕНИТЕ НА ВАШ PUBLIC KEY
+      emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <button class="nav-toggle" id="navToggle5" aria-label="Открыть меню">☰</button>
+      <nav class="nav" id="mainNav5">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="about.html" class="nav-link">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link active">Контакты</a></li>
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container contacts-page reveal">
+      <h1 class="section-title">Связаться с преподавателем</h1>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="example@mail.ru" required>
+
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" rows="6" placeholder="Введите ваше сообщение..." required></textarea>
+
+          <button class="btn" type="submit" id="submitBtn">Отправить сообщение</button>
+          <div id="formStatus"></div>
+        </form>
+
+        <aside class="contact-info">
+          <h3>Контакты</h3>
+          <p>Email: <a href="mailto:alexshef2006@mail.ru">alexshef2006@mail.ru</a></p>
+          <p>Телефон: +7 (918) 423-85-27</p>
+          <h4>График приёма</h4>
+          <p>Пн-Пт: 16:00 — 19:00</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

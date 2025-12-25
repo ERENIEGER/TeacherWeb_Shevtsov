@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Админ-панель — Шевцова И.А.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li><a href="admin-panel.html" class="nav-link active">Админ</a></li>
+
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container admin-panel">
+      <h1 class="section-title">Панель администратора</h1>
+      <p class="muted">Добро пожаловать, <strong>Шевцова Ирина Андреевна</strong>. Здесь вы можете добавлять новые материалы, тесты и управлять содержимым сайта.</p>
+
+      <div class="admin-tabs">
+        <button class="btn tab-btn active" data-tab="materials">Материалы</button>
+        <button class="btn tab-btn" data-tab="tests">Тесты</button>
+        <button class="btn tab-btn" data-tab="users">Пользователи</button>
+      </div>
+
+      <div class="admin-section active" id="materials">
+        <h2>Добавить учебный материал</h2>
+        <form id="addMaterialForm" class="admin-form">
+          <label>Название материала</label>
+          <input type="text" id="materialTitle" required>
+
+          <label>Описание</label>
+          <textarea id="materialDesc" rows="3" required></textarea>
+
+          <label>Файл (PDF, DOCX, PPT)</label>
+          <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+
+          <button class="btn" type="submit">Добавить материал</button>
+        </form>
+
+        <h3>Загруженные материалы</h3>
+        <table class="admin-table" id="materialsTable">
+          <thead>
+            <tr><th>Название</th><th>Описание</th><th>Файл</th><th>Дата</th><th>Действия</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="admin-section" id="tests">
+        <h2>Создать тест</h2>
+        <form id="addTestForm" class="admin-form">
+          <label>Название теста</label>
+          <input type="text" id="testTitle" required>
+
+          <label>Описание теста</label>
+          <textarea id="testDesc" rows="3"></textarea>
+
+          <button class="btn" type="submit">Создать тест</button>
+        </form>
+
+        <h3>Список тестов</h3>
+        <table class="admin-table" id="testsTable">
+          <thead>
+            <tr><th>Название</th><th>Описание</th><th>Дата создания</th><th>Действия</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="admin-section" id="users">
+        <h2>Список пользователей</h2>
+        <table class="admin-table" id="usersTable">
+          <thead>
+            <tr><th>Имя</th><th>Email</th><th>Роль</th><th>Статус</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Иван Петров</td><td>ivan@example.com</td><td>Ученик</td><td>Активен</td></tr>
+            <tr><td>Анна Смирнова</td><td>anna@example.com</td><td>Ученик</td><td>Активен</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна — Административная панель сайта</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Сайт учителя</title>
+  <link rel="stylesheet" href="style.css">
+  
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+</head>
+<body class="auth-body">
+
+  <button id="themeToggle" class="btn small ghost auth-theme-toggle" aria-label="Переключить тему">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <div class="auth-container">
+    <h1>Вход</h1>
+    <p class="auth-muted">Введите логин и пароль для доступа</p>
+
+    <form id="loginForm" class="auth-form">
+      <label>Логин</label>
+      <input type="text" id="loginUsername" required>
+
+      <label>Пароль</label>
+      <input type="password" id="loginPassword" required>
+
+      <button type="submit" class="btn auth-btn">Войти</button>
+    </form>
+
+    <p class="auth-link">Нет аккаунта? <a href="register.html">Регистрация</a></p>
+  </div>
+
+  <script src="script.js"></script> <script src="auth.js"></script>
+</body>
+</html>

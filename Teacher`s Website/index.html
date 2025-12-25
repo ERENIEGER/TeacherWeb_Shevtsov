@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Сайт учителя английского — Шевцова И.А.</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+</head>
+
+<body>
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню">☰</button>
+
+      <nav class="nav" id="mainNav">
+        <ul id="navMenu">
+          <li><a href="index.html" class="nav-link active">Главная</a></li>
+          <li><a href="about.html" class="nav-link">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+          
+          <li id="authButtonContainer"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <h1>Сайт учителя английского языка<br><span>Шевцова Ирина Андреевна</span></h1>
+          <p id="welcomeText">
+            Добро пожаловать! Здесь вы найдёте уроки, тесты и полезные материалы по английскому языку для школьников и студентов.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn" href="materials.html">Перейти к материалам</a>
+            <a class="btn ghost" href="tests.html">Пройти тест</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="profile-card">
+            <img src="img/teacher.jpg" alt="Шевцова И.А." class="profile-photo">
+            <h3>Шевцова Ирина Андреевна</h3>
+            <p class="muted">Учитель английского языка. Опыт — 12 лет. Специализация: современная методика, подготовка к ЕГЭ/ОГЭ.</p>
+
+            <div class="profile-meta">
+              <div><strong>Опыт</strong><span>12 лет</span></div>
+              <div><strong>Формат</strong><span>Очные/Дист.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="container features">
+      <h2 class="section-title reveal">Что доступно на сайте</h2>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-ico">📚</div>
+          <h3>Материалы</h3>
+          <p>Презентации, раздатки, тексты для чтения и домашние задания.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">📝</div>
+          <h3>Тесты</h3>
+          <p>Онлайн-тесты для подготовки к экзаменам с автоматической проверкой.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">💬</div>
+          <h3>Обратная связь</h3>
+          <p>Быстрый ответ от преподавателя на вопросы учеников и родителей.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="container latest reveal">
+      <h2 class="section-title">Последние материалы</h2>
+      <div class="materials-grid">
+        <a class="material-card animated" href="#">
+          <h4>Present Simple — презентация</h4>
+          <p class="muted">PDF • 12 слайдов</p>
+        </a>
+
+        <a class="material-card animated" href="#">
+          <h4>Reading practice: short stories</h4>
+          <p class="muted">DOCX • тексты</p>
+        </a>
+
+        <a class="material-card animated" href="#">
+          <h4>Grammar cheat-sheet: tenses</h4>
+          <p class="muted">PDF • справочник</p>
+        </a>
+      </div>
+    </section>
+
+
+    <section class="container about-mini reveal">
+      <div class="about-mini-grid">
+        <div>
+          <h3>Почему этот сайт полезен</h3>
+          <p>Материалы отсортированы по темам и уровням. Ученики могут быстро найти уроки по домашнему заданию, а родители — отслеживать прогресс.</p>
+          <a class="btn" href="about.html">Подробнее о преподавателе</a>
+        </div>
+
+        <div>
+          <h3>Экзамены</h3>
+          <p>Сборники, тесты, рекомендации и задания для подготовки к ОГЭ и ЕГЭ.</p>
+          <a class="btn ghost" href="tests.html">Тесты и задания</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна — Учитель английского языка</p>
+      <nav class="footer-nav">
+        <a href="index.html">Главная</a>
+        <a href="materials.html">Материалы</a>
+        <a href="tests.html">Тесты</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+  <script src="auth.js"></script>
+
+  <script>
+    // === ДИНАМИЧЕСКОЕ ОБНОВЛЕНИЕ НАВИГАЦИИ ===
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    const authContainer = document.getElementById("authButtonContainer");
+    const welcomeText = document.getElementById("welcomeText");
+
+    if (!user) {
+      authContainer.innerHTML = `<a href="login.html" class="nav-link">Вход</a>`;
+      welcomeText.textContent = "Добро пожаловать! Здесь вы найдёте уроки, тесты и материалы.";
+    } 
+    else {
+      authContainer.innerHTML = `
+        <a href="${user.role === 'teacher' ? 'admin-panel.html' : 'profile.html'}" class="nav-link">
+          Кабинет (${user.username})
+        </a>
+        <a class="nav-link" href="#" id="logoutBtn">Выйти</a>
+      `;
+      welcomeText.textContent = "Рады снова видеть вас, " + user.username + "!";
+    }
+
+    // Выход
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "logoutBtn") {
+        localStorage.removeItem("currentUser");
+        window.location.reload();
+      }
+    });
+  </script>
+
+</body>
+</html>

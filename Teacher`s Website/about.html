@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>О преподавателе — Шевцова И.А.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <button class="nav-toggle" id="navToggle2" aria-label="Открыть меню">☰</button>
+      <nav class="nav" id="mainNav2">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="about.html" class="nav-link active">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container about-page reveal">
+      <div class="about-grid">
+        <img src="img/teacher.jpg" alt="Шевцова И.А." class="profile-photo-lg animated">
+        <div class="about-text">
+          <h1>Шевцова Ирина Андреевна</h1>
+          <p><strong>Учитель английского языка</strong> с 12-летним опытом. Выпускница МГУ по специальности лингвистика. Практикует коммуникативный подход и интеграцию цифровых ресурсов в уроки.</p>
+
+          <h3>Образование и курсы</h3>
+          <ul class="disc">
+            <li>Московский государственный лингвистический университет — бакалавр</li>
+            <li>Повышение квалификации: современные методики преподавания</li>
+            <li>Сертификаты: Cambridge Teaching Certificate (CELTA) — в процессе</li>
+          </ul>
+
+          <h3>Методы работы</h3>
+          <p>В работе использует проектные задания, соревновательные мини-тесты, мультимедийные материалы и регулярную обратную связь. Материалы адаптированы для школьников 7–11 классов и репетиторской практики.</p>
+
+          <a class="btn" href="materials.html">Посмотреть материалы</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

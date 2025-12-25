@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Тесты — Шевцова И.А.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <button class="nav-toggle" id="navToggle4" aria-label="Открыть меню">☰</button>
+      <nav class="nav" id="mainNav4">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="about.html" class="nav-link">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link active">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          
+          <li id="authButtonContainer" class="auth-container-nav">
+             <a href="login.html" class="nav-link">Вход</a>
+          </li>
+
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container tests-page reveal">
+      <h1 class="section-title">Онлайн-тесты</h1>
+
+      <div class="test-list">
+        <article class="test-card animated">
+          <h3>Тест №1: Present Simple</h3>
+          <p class="muted">10 вопросов • 10 минут. Базовый тест на знание простого настоящего времени.</p>
+          <a class="btn" href="#">Пройти тест</a>
+        </article>
+
+        <article class="test-card animated">
+          <h3>Тест №2: Past Simple vs Present Perfect Continuous</h3>
+          <p class="muted">12 вопросов • 15 минут</p>
+          <a class="btn" href="#">Пройти тест</a>
+        </article>
+
+        <article class="test-card animated">
+          <h3>Тест №3: Vocabulary — School Life</h3>
+          <p class="muted">15 вопросов • 12 минут. В этом тесте мы проверим ваше знание лексики по теме школьной жизни, предметов и расписания.</p>
+          <a class="btn" href="#">Пройти тест</a>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

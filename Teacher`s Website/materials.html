@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Материалы — Шевцова И.А.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <button class="nav-toggle" id="navToggle3" aria-label="Открыть меню">☰</button>
+      <nav class="nav" id="mainNav3">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="about.html" class="nav-link">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link active">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+
+          <li>
+            <button id="themeToggle" class="nav-link" aria-label="Переключить тему">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container materials-page reveal">
+      <h1 class="section-title">Учебные материалы</h1>
+
+      <div class="materials-tools">
+        <input id="searchMaterials" type="search" placeholder="Поиск по материалам..." />
+        <select id="filterLevel">
+          <option value="all">Все уровни</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="materials-grid" id="materialsGrid">
+        <article class="material animated">
+          <h4>Present Simple — презентация</h4>
+          <p class="muted">Уровень: Beginner • PDF • 12 стр.</p>
+          <div class="material-actions">
+            <a class="btn small" href="#">Скачать</a>
+            <a class="btn small ghost" href="#">Открыть</a>
+          </div>
+        </article>
+
+        <article class="material animated">
+          <h4>Reading Practice — short texts</h4>
+          <p class="muted">Уровень: Intermediate • DOCX</p>
+          <div class="material-actions">
+            <a class="btn small" href="#">Скачать</a>
+            <a class="btn small ghost" href="#">Открыть</a>
+          </div>
+        </article>
+
+        <article class="material animated">
+          <h4>Grammar: Tenses cheat-sheet</h4>
+          <p class="muted">Уровень: Advanced • PDF</p>
+          <div class="material-actions">
+            <a class="btn small" href="#">Скачать</a>
+            <a class="btn small ghost" href="#">Открыть</a>
+          </div>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

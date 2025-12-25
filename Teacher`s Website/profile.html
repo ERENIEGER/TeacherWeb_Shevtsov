@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Личный кабинет — Шевцова И.А.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+  <head>
+    <script>
+        (function() {
+          const savedTheme = localStorage.getItem('theme');
+          // Если сохранена 'dark' ИЛИ тема не сохранена, но ОС предпочитает темную, 
+          // устанавливаем атрибут 'dark' до загрузки CSS.
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+
+</head>
+<body> 
+  </button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Шевцова И.А. — English</a>
+      <button class="nav-toggle" id="navToggleProfile" aria-label="Открыть меню">☰</button>
+      <nav class="nav" id="mainNavProfile">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="about.html" class="nav-link">О преподавателе</a></li>
+          <li><a href="materials.html" class="nav-link">Материалы</a></li>
+          <li><a href="tests.html" class="nav-link">Тесты</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li><a href="profile.html" class="nav-link active">Кабинет</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container profile-page">
+      <h1 class="section-title">Личный кабинет</h1>
+
+      <div class="profile-layout">
+        <aside class="profile-sidebar">
+          <h3>Навигация</h3>
+          <ul class="profile-nav">
+            <li><a href="#info" class="active">Мои данные</a></li>
+            <li><a href="#progress">Мой прогресс</a></li>
+            <li><a href="#assignments">Домашние задания</a></li>
+            <li><a href="#settings">Настройки</a></li>
+          </ul>
+        </aside>
+
+        <div class="profile-content">
+          <section id="info" class="profile-info">
+            <h4>Мои данные</h4>
+            <p><strong>Имя:</strong> <span id="profileUsername">Загрузка...</span></p>
+            <p><strong>Роль:</strong> <span id="profileRole">Загрузка...</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">Загрузка...</span></p>
+            <p><strong>Дата регистрации:</strong> <span id="profileRegDate">Загрузка...</span></p>
+
+            <a class="btn small" href="#">Изменить пароль</a>
+            <button class="btn small ghost" id="logoutBtnProfile">Выйти</button>
+          </section>
+          
+          <section id="progress" style="display:none;">
+            <h4>Мой прогресс</h4>
+            <p class="muted">Здесь будет график успеваемости и статистика пройденных тестов.</p>
+          </section>
+
+          <section id="assignments" style="display:none;">
+            <h4>Домашние задания</h4>
+            <p class="muted">Список ваших активных и завершенных заданий.</p>
+          </section>
+
+          <section id="settings" style="display:none;">
+            <h4>Настройки</h4>
+            <p class="muted">Настройки уведомлений и аккаунта.</p>
+          </section>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Шевцова Ирина Андреевна — Учитель английского языка</p>
+      <nav class="footer-nav">
+        <a href="index.html">Главная</a>
+        <a href="materials.html">Материалы</a>
+        <a href="tests.html">Тесты</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script> 
+  
+  <script>
+    // --- Логика Личного Кабинета ---
+    
+    // 1. Отображение данных пользователя
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+
+        if (user) {
+            // Отображаем данные
+            document.getElementById('profileUsername').textContent = user.username || 'Не указано';
+            document.getElementById('profileRole').textContent = user.role === 'teacher' ? 'Учитель' : 'Ученик';
+            document.getElementById('profileEmail').textContent = user.email || 'Не указано';
+            document.getElementById('profileRegDate').textContent = user.registrationDate || 'Неизвестна';
+        } else {
+            // Если пользователь не авторизован, перенаправляем на вход
+            alert('Вы не авторизованы. Пожалуйста, войдите.');
+            window.location.href = 'login.html';
+        }
+    });
+
+    // 2. Логика для переключения вкладок в личном кабинете
+    document.querySelectorAll('.profile-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Удаляем активный класс
+            document.querySelectorAll('.profile-nav a').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            // Показываем/скрываем контент
+            const targetId = this.getAttribute('href').substring(1);
+            document.querySelectorAll('.profile-content section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+        });
+    });
+  </script>
+</body>
+</html>
